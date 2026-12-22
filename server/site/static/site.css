@@ -97,7 +97,7 @@ section[id],article[id]{scroll-margin-top:16px}
 .flip .view img{--s:linear-gradient(270deg,#000 78%,transparent)}
 .words{padding-inline:clamp(12px,1.6vw,36px) max(4.2vw,20px);max-width:35rem}
 .flip .words{padding-inline:max(4.2vw,20px) clamp(12px,1.6vw,36px);justify-self:start}
-.player{position:relative;z-index:1;display:block;width:clamp(210px,22vw,400px);max-width:100%;height:auto;margin:-9vw 0 6px auto}
+.player{position:relative;z-index:1;display:block;width:clamp(210px,22vw,400px);max-width:100%;height:auto;margin:2px 0 0 clamp(0px,3vw,60px)}
 .words h3{margin:0;font-size:clamp(1.7rem,2.7vw,3rem);line-height:1.08;letter-spacing:-.012em}
 .where{margin:14px 0 0;font-size:clamp(1.0625rem,1.15vw,1.25rem)}
 .words h4{margin:24px 0 0;font-size:1rem;font-weight:800;color:var(--soft)}
@@ -166,7 +166,7 @@ footer p{margin:0}
   .view img,.flip .view img{--s:linear-gradient(#000,#000)}
   .words,.flip .words{padding-inline:max(4.2vw,20px)}
   .halves{grid-template-columns:minmax(0,1fr)}
-  .player{width:260px;margin:-6px auto 10px}
+  .player{width:280px;margin:4px auto 16px}
 }
 @media(max-width:360px){.pin a{padding:0 9px;font-size:.875rem}.place:nth-of-type(2){display:none}}
 @media(max-width:560px){
