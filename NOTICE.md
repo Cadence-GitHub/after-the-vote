@@ -2,7 +2,8 @@
 
 The [MIT licence](LICENSE) covers the code, text and pictures made for this project. It does not cover:
 
-- **The AI Circle logo and name** (`server/site/static/img/logo.webp`). They belong to AI Circle.
+- **The AI Circle logo and name** (`server/site/static/img/logo.webp`, and the badge on the robot in the
+  `robot-*.webp` pictures beside it). They belong to AI Circle.
 - **The logo of the Town of Whitchurch-Stouffville**, drawn on the station sign in the model town
   (`design/town.py` and the pictures made from it). It belongs to the Town. It is there as part of a
   picture of a real place and does not mean the Town is involved.
