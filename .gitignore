@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.env
+.env.*
+keys.json
+*.blend
+*-model-record.csv
+data/

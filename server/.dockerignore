@@ -1,0 +1,6 @@
+*
+!app.py
+!site
+!site/**
+!requirements.txt
+!Dockerfile

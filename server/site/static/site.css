@@ -1,0 +1,178 @@
+@font-face{font-family:"Young Serif";src:url(fonts/Young.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/Nunito.woff2) format("woff2");font-weight:400 800;font-display:swap}
+
+:root{--mist:#e2dff2;--ink:#2a3170;--soft:#4a5087;--blue:#3f5fd0;--paper:#fdfcff;--rail:#4238b8;--serif:"Young Serif",Georgia,serif;--sans:"Nunito Sans","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.0625rem/1.55 var(--sans);overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+.gutter{padding-inline:max(4.2vw,20px)}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:20px;top:-80px;z-index:9;background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px}
+.skip:focus{top:12px}
+
+/* ---- header ---- */
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;text-decoration:none;font-size:1.125rem;white-space:nowrap}
+.brand img{width:48px;height:48px;display:block}
+nav{display:flex;gap:clamp(18px,2.4vw,38px);font-weight:700}
+nav a{text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* ---- opening ---- */
+.intro{position:relative;z-index:2;padding-top:clamp(4px,1vw,20px);pointer-events:none}
+.intro>*{pointer-events:auto;width:fit-content}   /* so the text never covers the town's buttons */
+.opening{position:relative}
+.name{margin:0;font:400 clamp(1.2rem,1.75vw,2.1rem)/1.2 var(--serif)}
+h1{margin:.06em 0 0 -.03em;font-size:clamp(3.1rem,6.75vw,8.4rem);line-height:1;letter-spacing:-.022em}
+.lede{margin:clamp(12px,1.3vw,24px) 0 0;max-width:35em;font-size:clamp(1.0625rem,1.3vw,1.5rem);line-height:1.45}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:clamp(16px,1.6vw,30px);font-weight:800}
+.go a{min-height:50px;display:inline-flex;align-items:center}
+.go .main{background:var(--ink);color:#fff;text-decoration:none;padding:0 26px;border-radius:6px;transition:background .2s}
+.go .main:hover{background:var(--blue)}
+.go .alt{text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* the picture box always has the picture's own proportions, so labels stay on their places */
+/* the town hangs from the headline, so the treetops stay just under it at every size */
+.says{height:0;width:auto!important;pointer-events:none!important}
+.says>*{width:fit-content;pointer-events:auto}
+.town{position:relative;z-index:1;width:100%;aspect-ratio:16/9;margin-top:-10.8vw}
+.town img{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* choosing a project only fades two ready-made pictures, which the graphics chip does; nothing is redrawn */
+.town .pale{opacity:0;transition:opacity .55s ease}
+.town.picked .pale{opacity:1}
+.town .cut{inset:auto;opacity:0;transition:opacity .4s ease}
+.town .cut.on{opacity:1}
+/* cut-outs: positions come from design/town_encode.py */
+.town .cut-whistles{left:27.891%;top:61.597%;width:60.352%;height:25.903%}
+.town .cut-cameras{left:48.281%;top:43.333%;width:4.414%;height:18.611%}
+.town .cut-dome{left:71.484%;top:27.708%;width:18.047%;height:10.764%}
+.fade{position:absolute;inset:86% 0 0;background:linear-gradient(#e2dff200,var(--mist));pointer-events:none}
+
+.place,.pin{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%)}
+.place{transform:translate(-50%,-50%);font:400 clamp(.95rem,1.15vw,1.4rem)/1.1 var(--serif);white-space:nowrap;text-shadow:0 0 10px #f5f3fc,0 0 4px #f5f3fc,0 0 2px #f5f3fc;pointer-events:none}
+.pin{transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}
+.pin::after{content:"";width:2px;height:clamp(14px,2vw,38px);background:var(--ink)}
+.pin a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;font:800 clamp(.9375rem,1.02vw,1.2rem)/1.2 var(--sans);color:var(--ink);text-decoration:none;background:var(--ink);border-radius:9px;min-height:48px;padding:0 20px;white-space:nowrap;box-shadow:0 0 0 2px #ffffffb3,0 10px 22px -6px #2a3170b3}
+/* a light that circles the edge: one turning gradient behind the button face */
+.pin a::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:260px;height:260px;margin:-130px;background:conic-gradient(#ffe9a800 50%,#ffe9a8 86%,#fff 99%,#ffe9a800);animation:orbit 4.5s linear infinite}
+.pin a::after{content:"";position:absolute;z-index:-1;inset:4px;border-radius:6px;background:#ff9a2e;transition:background .2s}
+.pin a:hover::after{background:#ffb45e}
+.pin a[aria-expanded=true]{color:var(--ink)}
+.pin a[aria-expanded=true]::after{background:var(--paper)}
+.away .pin a::before{animation-play-state:paused}
+@keyframes orbit{to{transform:rotate(1turn)}}
+
+.card{position:absolute;z-index:5;width:min(380px,calc(100vw - 40px));background:var(--paper);border-radius:8px;padding:20px 22px 22px;box-shadow:0 1px 0 #c9c4e2,0 24px 50px -14px #2a317080}
+.card[hidden]{display:none}
+/* beside the chosen project, never over it */
+.card[data-for=whistles]{right:73%;top:56%;width:min(380px,22.6vw)}
+.card[data-for=cameras]{left:55%;top:42.5%}
+.card[data-for=dome]{left:72%;top:40%;width:min(380px,26vw)}
+.card h2{margin:0 36px 2px 0;font-size:1.45rem;line-height:1.15}
+.card p{margin:8px 0 0}
+.card .state{margin:0;color:var(--soft);font-weight:700;font-size:.95rem}
+.card .more{display:inline-block;padding-block:6px;font-weight:800}
+.card .shut{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer}
+
+.key{position:absolute;z-index:3;top:clamp(0px,1vw,20px);right:max(4.2vw,20px);width:clamp(300px,25vw,430px)}
+.key p{margin:0;font-size:clamp(.9375rem,1vw,1.125rem);line-height:1.4}
+
+/* ---- sections ---- */
+.head{max-width:none}
+.head h2,.part h2{margin:0;font-size:clamp(2.1rem,4.2vw,4.6rem);line-height:1.04;letter-spacing:-.018em;max-width:17em}
+.head p{margin:clamp(12px,1.2vw,20px) 0 0;max-width:40em;font-size:clamp(1.0625rem,1.2vw,1.3rem)}
+section[id],article[id]{scroll-margin-top:16px}
+
+/* ---- three projects: pictures run off the edge and melt into the page ---- */
+.projects{padding-block:clamp(40px,5vw,96px) clamp(48px,6vw,110px)}
+.band{display:grid;grid-template-columns:minmax(0,64fr) minmax(0,36fr);align-items:center;margin-top:clamp(20px,2vw,40px)}
+.band.flip{grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+.flip .view{order:2}
+.view{position:relative;aspect-ratio:16/11}
+.view img{position:absolute;inset:0;width:100%;height:100%;display:block;--e:linear-gradient(transparent,#000 9%,#000 84%,transparent);--s:linear-gradient(90deg,#000 78%,transparent)}
+.view img{-webkit-mask-image:var(--e),var(--s);mask-image:var(--e),var(--s);-webkit-mask-composite:source-in;mask-composite:intersect}
+.flip .view img{--s:linear-gradient(270deg,#000 78%,transparent)}
+.words{padding-inline:clamp(12px,1.6vw,36px) max(4.2vw,20px);max-width:35rem}
+.flip .words{padding-inline:max(4.2vw,20px) clamp(12px,1.6vw,36px);justify-self:start}
+.words h3{margin:0;font-size:clamp(1.7rem,2.7vw,3rem);line-height:1.08;letter-spacing:-.012em}
+.where{margin:14px 0 0;font-size:clamp(1.0625rem,1.15vw,1.25rem)}
+.words h4{margin:24px 0 0;font-size:1rem;font-weight:800;color:var(--soft)}
+.words ul{margin:6px 0 0;padding:0;list-style:none;font:400 clamp(1.15rem,1.45vw,1.6rem)/1.3 var(--serif)}
+.words li{padding-block:7px}
+.unchecked{display:inline-block;margin:20px 0 0;padding:8px 14px;background:var(--paper);border-radius:4px;font-weight:700;box-shadow:0 1px 0 #c9c4e2}
+
+/* ---- how it works ---- */
+.how{background:var(--paper)}
+.how{padding-block:clamp(56px,6.5vw,120px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(18px,2.4vw,48px);margin:clamp(24px,3vw,56px) 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s}
+.steps img{display:block;width:100%;height:auto}
+.steps h3{margin:14px 0 0;font-size:clamp(1.25rem,1.55vw,1.75rem);line-height:1.15}
+.steps h3::before{content:counter(s) ". ";font:800 .92em/1 var(--sans)}
+.steps p{margin:8px 0 0}
+
+/* ---- take part and footer ---- */
+.part{background:var(--ink);color:#fff}
+.part :focus-visible{outline-color:#fff}
+.part{padding-block:clamp(56px,6.5vw,120px) clamp(48px,5vw,90px)}
+.halves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(36px,6vw,120px);margin-top:clamp(24px,3vw,52px)}
+.halves h3{margin:0;font-size:clamp(1.5rem,2.1vw,2.3rem);line-height:1.15}
+.halves p{margin:12px 0 0;max-width:36em}
+.helper{float:right;width:clamp(210px,21vw,400px);height:auto;margin:-3.5vw 0 8px 24px}
+.connect{margin:22px 0 0;padding:0 0 0 1.4em}
+.connect li{margin-bottom:20px;padding-left:.4em}
+.connect li::marker{font-weight:800}
+.copy{display:flex;max-width:640px;margin-top:10px;background:#fdfcff;color:var(--ink);border-radius:6px;overflow:hidden}
+code{font:600 .95em/1.4 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+.copy code{flex:1;padding:12px 16px;overflow-wrap:anywhere;align-self:center}
+.copy button{display:none;flex:none;min-width:92px;min-height:48px;border:0;border-left:1px solid #c9c4e2;background:var(--mist);color:var(--ink);font:800 1rem/1 var(--sans);cursor:pointer}
+.js .copy button{display:block}
+.copy button:hover{background:#fff}
+.part .copy button:focus-visible{outline-color:var(--blue);outline-offset:-4px}
+footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 40px;padding-block:26px 34px}
+footer p{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:0 24px}
+.links a{padding-block:10px}
+.connect a,.halves p a,.where a{display:inline-block;padding-block:2px}
+
+@media(max-width:1240px){
+  header{padding-block:14px}
+  h1{font-size:clamp(3rem,15.4vw,6.4rem);line-height:.98}
+  .lede{font-size:1.0625rem}
+  .says{height:auto}
+  .town{aspect-ratio:1290/1660;margin-top:-34vw}
+  .town .cut-whistles{left:7.519%;top:62.530%;width:71.473%;height:14.759%}
+  .town .cut-cameras{left:32.171%;top:52.831%;width:5.969%;height:10.000%}
+  .town .cut-dome{left:62.326%;top:41.807%;width:22.093%;height:6.687%}
+  .place,.pin{left:calc(var(--tx)*1%);top:calc(var(--ty)*1%)}
+  .pin.under{transform:translate(-50%,0);flex-direction:column-reverse}
+  .pin a{padding:0 14px}
+  .key{position:relative;top:auto;right:auto;width:auto;margin:-6px max(4.2vw,20px) 0}
+  .card[data-for=whistles]{left:66%;right:auto;top:78.5%;width:380px;transform:translateX(-50%)}
+  .card[data-for=cameras]{left:46%;top:43%}
+  .card[data-for=dome]{left:73%;top:49%;width:425px;transform:translateX(-50%)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  .key{z-index:0;margin-top:12px}
+  .card.card{left:20px;right:20px;width:auto;top:calc(100% - 12px);transform:none}
+  .band,.band.flip{grid-template-columns:minmax(0,1fr);margin-top:28px}
+  .flip .view{order:0}
+  .view img,.flip .view img{--s:linear-gradient(#000,#000)}
+  .words,.flip .words{padding-inline:max(4.2vw,20px)}
+  .halves{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){.pin a{padding:0 9px;font-size:.875rem}.place:nth-of-type(2){display:none}}
+@media(max-width:560px){
+  .helper{float:none;display:block;width:240px;margin:0 0 18px}
+  nav a:not(:last-child){display:none}
+  .go{gap:12px 20px}
+  .go .main{padding:0 22px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps img{max-width:360px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

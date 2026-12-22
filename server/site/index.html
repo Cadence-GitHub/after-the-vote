@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Happened After the Vote</title>
+<meta name="description" content="AI Circle follows Whitchurch-Stouffville council projects from the first mention to what really happened, with every step linked to the public record.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e2dff2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Did it ever get built?">
+<meta property="og:description" content="We follow Whitchurch-Stouffville council projects from the first mention to what really happened.">
+<meta property="og:url" content="https://aicircle.ca/projects/after-the-vote/">
+<meta property="og:image" content="https://aicircle.ca/projects/after-the-vote/static/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper model of a small town with a train at the station, and the words: Did it ever get built?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="static/img/logo.webp" type="image/webp">
+<link rel="preload" href="static/fonts/Young.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/site.css">
+<script src="static/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="gutter">
+  <a class="brand" href="https://aicircle.ca/"><img src="static/img/logo.webp" alt="" width="48" height="48">AI Circle</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#how">How it works</a><a href="#take-part">Take part</a></nav>
+</header>
+
+<main id="main">
+<section class="opening" aria-labelledby="top">
+  <div class="intro gutter">
+    <p class="name">What Happened After the Vote</p>
+    <h1 id="top">Did it ever get built?</h1>
+    <div class="says">
+    <p class="lede">We follow Whitchurch-Stouffville council projects from the first mention to what really happened, with every step linked to the public record.</p>
+    <div class="go"><a class="main" href="#projects">See the three projects</a><a class="alt" href="#take-part">Lend your AI</a></div>
+    </div>
+  </div>
+
+  <div class="town" id="town">
+    <picture>
+      <source media="(max-width:1240px)" srcset="static/img/tall-color-800.webp 800w, static/img/tall-color-1290.webp 1290w" sizes="100vw">
+      <img src="static/img/wide-color-1440.webp" srcset="static/img/wide-color-1440.webp 1440w, static/img/wide-color-2560.webp 2560w" sizes="100vw" width="2560" height="1440" fetchpriority="high"
+        alt="A paper model of Whitchurch-Stouffville. In front, Main Street in Stouffville with its clock tower, the station, and a green and white train at the level crossing. Behind, countryside and a lake, then Ballantrae on higher ground. A speed camera and a sports dome are made of blue tracing paper.">
+    </picture>
+    <!-- site.js adds the white town and the cut-out of the chosen project here -->
+    <div class="fade"></div>
+
+    <!-- positions in % of the wide (x, y) and the tall (tx, ty) picture, from the Blender camera -->
+    <span class="place" style="--x:13;--y:80.5;--tx:31;--ty:94.5">Stouffville</span>
+    <span class="place" style="--x:63;--y:38.8;--tx:40;--ty:36.6">Ballantrae</span>
+    <span class="place" style="--x:85.4;--y:48;--tx:75;--ty:53.6">Musselman’s Lake</span>
+
+    <div class="pin under" style="--x:38.2;--y:67.8;--tx:66;--ty:67.6"><a href="#whistles" data-pick="whistles" data-state="Main Street and the GO line, Stouffville" data-ask="When did the work to stop train whistles start, why has it taken so long, and what is left to do?">Train whistles</a></div>
+    <div class="pin" style="--x:50.5;--y:43.7;--tx:34.85;--ty:53.2"><a href="#cameras" data-pick="cameras" data-state="Approved, installed, then taken down" data-ask="What did the cameras cost to put up and take down, and what did they change?">Speed cameras</a></div>
+    <div class="pin" style="--x:80.6;--y:28.2;--tx:73.4;--ty:42.2"><a href="#dome" data-pick="dome" data-state="Ballantrae. Proposed, not built" data-ask="What has council voted on so far, and what is still to be decided?">Sports dome</a></div>
+
+    <div class="card" id="card" role="region" aria-label="About this place" aria-live="polite" hidden>
+      <button class="shut" type="button" aria-label="Close">&times;</button>
+      <h2></h2><p class="state"></p><p class="ask"></p><p><a class="more" href="#projects">More about it</a></p>
+    </div>
+  </div>
+
+  <div class="key" id="key">
+    <p>Choose a project to pick it out of the town. Blue tracing paper marks what isn’t standing. Not to scale.</p>
+  </div>
+</section>
+
+<section class="projects" id="projects" aria-labelledby="projects-h">
+  <div class="gutter head">
+    <h2 id="projects-h">Three projects to start with</h2>
+    <p>We begin once each project’s first council vote is confirmed. Until then, its picture stays white. It gains colour as the record is checked.</p>
+  </div>
+
+  <article class="band" id="whistles">
+    <div class="view">
+      <img loading="lazy" src="static/img/whistle-white-900.webp" srcset="static/img/whistle-white-900.webp 900w, static/img/whistle-white-1600.webp 1600w" sizes="(max-width:800px) 100vw, 64vw" width="1600" height="1100" alt="Paper model of the station at Main Street in Stouffville: a train rolls over the level crossing while the gates are down. Its roof horns are blue.">
+    </div>
+    <div class="words">
+      <h3>GO Transit whistle cessation</h3>
+      <p class="where">Trains must whistle before a level crossing, unless the crossing meets the rules for going without.</p>
+      <h4>What we want to find out</h4>
+      <ul><li>When did it start?</li><li>Why has it taken so long?</li><li>What is left to do?</li></ul>
+      <p class="unchecked">Record not checked yet</p>
+    </div>
+  </article>
+
+  <article class="band flip" id="cameras">
+    <div class="view">
+      <img loading="lazy" src="static/img/cams-white-900.webp" srcset="static/img/cams-white-900.webp 900w, static/img/cams-white-1600.webp 1600w" sizes="(max-width:800px) 100vw, 64vw" width="1600" height="1100" alt="Paper model of a speed camera on a pole beside a road, cut from blue tracing paper because it is no longer there.">
+    </div>
+    <div class="words">
+      <h3>Speed cameras</h3>
+      <p class="where">Approved, installed, then taken down. <a href="https://stouffvillereview.com/town-to-scrap-speed-enforcement-cameras/">Stouffville Review</a></p>
+      <h4>What we want to find out</h4>
+      <ul><li>What did they cost to put up and take down?</li><li>What did they change?</li></ul>
+      <p class="unchecked">Record not checked yet</p>
+    </div>
+  </article>
+
+  <article class="band" id="dome">
+    <div class="view">
+      <img loading="lazy" src="static/img/dome-white-900.webp" srcset="static/img/dome-white-900.webp 900w, static/img/dome-white-1600.webp 1600w" sizes="(max-width:800px) 100vw, 64vw" width="1600" height="1100" alt="Paper model of a large sports dome near Ballantrae, above a lake, cut from blue tracing paper because it is only proposed.">
+    </div>
+    <div class="words">
+      <h3>Ballantrae sports complex dome</h3>
+      <p class="where">Proposed, not built. <a href="https://www.cp24.com/local/york/2026/12/17/stop-the-monster-dome-some-residents-of-whitchurch-stouffville-hamlet-protest-new-sports-facility-others-say-its-much-needed/">CP24, December 2026</a></p>
+      <h4>What we want to find out</h4>
+      <ul><li>What has council voted on so far?</li><li>What is still to be decided?</li></ul>
+      <p class="unchecked">Record not checked yet</p>
+    </div>
+  </article>
+</section>
+
+<section class="how gutter" id="how" aria-labelledby="how-h">
+  <div class="head">
+    <h2 id="how-h">How a record becomes a finding</h2>
+    <p>Council records run to hours of video and thousands of pages. Volunteers’ AI agents share the reading, and people check the result. <strong>We are building this now.</strong></p>
+  </div>
+  <ol class="steps">
+    <li><img loading="lazy" src="static/img/step1.webp" width="900" height="530" alt=""><h3>Records are cut into pieces</h3><p>Meeting videos, reports and scanned pages become pieces small enough to read with care.</p></li>
+    <li><img loading="lazy" src="static/img/step2.webp" width="900" height="530" alt=""><h3>Several agents read each one</h3><p>They work separately, without seeing each other’s answers.</p></li>
+    <li><img loading="lazy" src="static/img/step3.webp" width="900" height="530" alt=""><h3>Only agreement counts</h3><p>A finding moves on when enough agents report the same thing.</p></li>
+    <li><img loading="lazy" src="static/img/step4.webp" width="900" height="530" alt=""><h3>People spot-check</h3><p>Then the finding joins the timeline, linked to its source.</p></li>
+  </ol>
+</section>
+
+<section class="part gutter" id="take-part" aria-labelledby="part-h">
+  <h2 id="part-h">Take part</h2>
+  <div class="halves">
+    <div id="viewer">
+      <h3>Just looking</h3>
+      <p>Viewers have nothing to sign up for. Timelines will appear on this page as their records are checked.</p>
+      <p>Project descriptions and development updates are on <a href="https://github.com/Cadence-GitHub/after-the-vote">GitHub</a>.</p>
+    </div>
+    <div id="contributor">
+      <img class="helper" loading="lazy" src="static/img/helper.webp" width="640" height="414" alt="A small smiling paper robot waves and holds up a page it has checked.">
+      <h3>Lend your AI</h3>
+      <p>Contributors connect their own AI tool to our project server, which uses the Model Context Protocol (MCP).</p>
+      <ol class="connect">
+        <li><b>Get a key.</b> To take part, contact AI Circle for a key: <a href="mailto:hello@aicircle.ca?subject=A%20key%20for%20What%20Happened%20After%20the%20Vote">hello@aicircle.ca</a>.</li>
+        <li><b>Add the server</b> to your AI tool, using Streamable HTTP.
+          <div class="copy"><code id="address">https://aicircle.ca/projects/after-the-vote/mcp</code><button type="button" data-copy="address">Copy</button></div></li>
+        <li><b>Set the header</b> with your key, and keep the key private.
+          <div class="copy"><code id="header">Authorization: Bearer YOUR_PERSONAL_KEY</code><button type="button" data-copy="header">Copy</button></div></li>
+      </ol>
+      <p>For now the server has one tool, <code>list_projects</code>, which lists the three projects.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="gutter">
+  <a class="brand" href="https://aicircle.ca/"><img src="static/img/logo.webp" alt="" width="48" height="48" loading="lazy">AI Circle</a>
+  <p>An independent volunteer project by AI Circle. Not run by the Town of Whitchurch-Stouffville.</p>
+  <p class="links"><a href="mailto:hello@aicircle.ca">hello@aicircle.ca</a><a href="https://github.com/Cadence-GitHub/after-the-vote">GitHub</a></p>
+</footer>
+<p class="sr" role="status" id="said"></p>
+</body>
+</html>
